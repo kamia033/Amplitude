@@ -1,0 +1,11 @@
+node_modules
+dist/
+out/
+*.ipk
+.DS_Store
+.env
+.env.*
+*.log
+public/icon.png
+public/largeIcon.png
+public/splash.png

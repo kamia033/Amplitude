@@ -1,0 +1,24 @@
+{
+  "name": "amplitude",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm run icons",
+    "dev": "vite",
+    "prebuild": "npm run icons",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "package": "npm run build && ares-package --no-minify dist",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "@webosose/ares-cli": "^2.4.0",
+    "svelte": "^4.2.19",
+    "svelte-check": "^3.8.6",
+    "tslib": "^2.7.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

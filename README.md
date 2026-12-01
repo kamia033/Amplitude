@@ -1,54 +1,55 @@
 # Amplitude
 
-Amplitude er en musikkspiller for webOS som kobler seg til en
-[Navidrome](https://www.navidrome.org/)-server. Appen er laget for TV og
-fjernkontroll, og gir tilgang til ditt eget musikkbibliotek på storskjerm.
+Amplitude is a webOS music player that connects to a
+[Navidrome](https://www.navidrome.org/) server. Designed for TVs and remote
+controls, it brings your own music library to the big screen.
 
-## Funksjoner
+## Features
 
-- Bla gjennom album, artister, sanger og spillelister, eller søk i biblioteket.
-- Spill av musikk med kø, tilfeldig rekkefølge og gjentakelse.
-- Merk sanger og album som favoritter, og legg sanger til i spillelister.
-- Vis sangtekster når serveren støtter dem, inkludert synkroniserte tekster.
-- Bruk skjermsparer, albumbilder og eksperimentelle visualiseringer.
-- Tilpass lydkvalitet, scrobbling, utseende og startskjerm.
-- Velg mellom norsk og engelsk.
+- Browse albums, artists, songs and playlists, or search your library.
+- Play music with a queue, shuffle and repeat.
+- Favorite songs and albums, and add songs to playlists.
+- Display lyrics, including synchronized lyrics, when supported by the server.
+- Enjoy a screensaver, album artwork and experimental visualizations.
+- Customize audio quality, scrobbling, appearance and the home screen.
+- Choose between Norwegian and English.
 
-## Kom i gang
+## Getting started
 
-Du trenger en tilgjengelig Navidrome-server, en brukerkonto og en webOS-enhet
-med appen installert. Åpne Amplitude og logg inn med serverens URL, brukernavn
-og passord. Bruk helst HTTPS for tilkoblingen.
+You need a reachable Navidrome server, an account and a webOS device with
+Amplitude installed. Open the app and sign in with your server URL, username
+and password. HTTPS is recommended.
 
-Innstillinger, inkludert passordet, lagres lokalt i appens lagring på enheten.
-Visualiseringer som analyserer lyd, krever at serveren tillater CORS for lyd.
+Settings, including the password, are stored locally in the app on the device.
+Audio-reactive visualizations require the server to allow CORS for audio.
 
-## Fjernkontroll
+## Remote control
 
-Bruk piltastene og OK for å navigere. Tilbake-knappen går tilbake i appen.
-Når langt trykk er aktivert i innstillingene, hopper et langt trykk opp til
-toppmenyen og et langt trykk ned til avspillingslinjen.
+Use the arrow keys and OK to navigate. The Back button goes back in the app.
+When long-press navigation is enabled in settings, hold Up to jump to the top
+menu or Down to jump to the playback bar.
 
-Fargeknappene åpner Spiller nå (rød), Hjem (grønn) og Søk (blå). Gul bytter
-visning når eksperimentelle visninger er aktivert.
+The colored buttons open Now Playing (red), Home (green) and Search (blue).
+Yellow cycles through views when experimental visualizations are enabled.
 
-## Utvikling
+## Development
 
-Appen er bygget med Svelte, TypeScript og Vite. Kildekoden er foreløpig ikke
-publisert i dette repositoriet. Med en lokal kopi av kildekoden og Node.js/npm
-installert kan du bruke:
+The app is built with Svelte, TypeScript and Vite. Install Node.js and npm, then:
 
 ```sh
+git clone https://github.com/kamia033/Amplitude.git
+cd Amplitude
 npm ci
-npm run dev       # Start utviklingsserveren
-npm run check     # Kontroller Svelte og TypeScript
-npm run build     # Bygg appen til dist/
-npm run package   # Bygg og pakk appen som en webOS IPK
+npm run dev       # Start the development server
+npm run check     # Check Svelte and TypeScript
+npm run build     # Build the app into dist/
+npm run package   # Build and package the app as a webOS IPK
 ```
 
-Pakkekommandoen bruker webOS `ares-package`, som følger med prosjektets
-utviklingsavhengigheter.
+The development and build commands generate the app icons and splash screen
+automatically. Packaging uses webOS `ares-package`, included in the project's
+development dependencies.
 
-## Lisens
+## License
 
-Se [LICENSE](LICENSE) for lisensvilkårene.
+See [LICENSE](LICENSE) for license terms.

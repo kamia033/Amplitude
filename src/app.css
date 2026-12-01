@@ -1,0 +1,44 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 1rem = 16px ved 1920 bredde; skalerer med skjermen. */
+  font-size: calc(100vw / 100);
+  background: #000;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  background: #000;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+[data-focus] {
+  outline: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+[data-focus]:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.22rem #fff, 0 0 2rem rgba(255, 255, 255, 0.3);
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-anim *,
+.no-anim *::before,
+.no-anim *::after {
+  animation: none !important;
+  transition: none !important;
+}
