@@ -7,7 +7,7 @@ controls, it brings your own music library to the big screen.
 ## Features
 
 - Browse albums, artists, songs and playlists, or search your library.
-- Play music with a queue, shuffle and repeat.
+- Play music with a queue, shuffle and repeat, including all songs or favorites.
 - Favorite songs and albums, and add songs to playlists.
 - Display lyrics, including synchronized lyrics, when supported by the server.
 - Enjoy a screensaver, album artwork and experimental visualizations.
@@ -22,6 +22,24 @@ and password. HTTPS is recommended.
 
 Settings, including the password, are stored locally in the app on the device.
 Audio-reactive visualizations require the server to allow CORS for audio.
+
+## Install with Homebrew
+
+Each release publishes a webOS package (`.ipk`) and updates a Homebrew formula.
+Install the package and a helper command with:
+
+```sh
+brew tap kamia033/amplitude https://github.com/kamia033/Amplitude
+brew install amplitude
+```
+
+To install the app on a TV, enable developer mode on it, install
+[`@webosose/ares-cli`](https://www.npmjs.com/package/@webosose/ares-cli)
+(`npm install -g @webosose/ares-cli`), add the TV with `ares-setup-device`, then run:
+
+```sh
+amplitude-install <device name>
+```
 
 ## Remote control
 

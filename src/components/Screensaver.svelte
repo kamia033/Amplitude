@@ -65,25 +65,27 @@
       <Lyrics data={snap.data} active={snap.active} />
     </div>
   {:else if view === 'box'}
-    <div class="px" transition:fade={{ duration: FADE_MS, easing: cubicInOut }}>
-      <div class="py">
-        <div class="box" class:paused={!$playing}>
-          {#if $current}
-            {#key $current.id}
-              <div class="head" in:fade={{ duration: 1200 }}>
-                {#if $current.coverArt}<img src={coverUrl($current.coverArt, 300)} alt="" />{/if}
-                <div class="txt">
-                  {#if !$playing}
-                    <div class="pause"><Icon name="pause" size={1.6} />{$t('paused')}</div>
-                  {/if}
-                  <div class="t">{$current.title}</div>
-                  <div class="a">{$current.artist ?? ''}</div>
+    <div class="wander" transition:fade={{ duration: FADE_MS, easing: cubicInOut }}>
+      <div class="px">
+        <div class="py">
+          <div class="box" class:paused={!$playing}>
+            {#if $current}
+              {#key $current.id}
+                <div class="head" in:fade={{ duration: 1200 }}>
+                  {#if $current.coverArt}<img src={coverUrl($current.coverArt, 300)} alt="" />{/if}
+                  <div class="txt">
+                    {#if !$playing}
+                      <div class="pause"><Icon name="pause" size={1.6} />{$t('paused')}</div>
+                    {/if}
+                    <div class="t">{$current.title}</div>
+                    <div class="a">{$current.artist ?? ''}</div>
+                  </div>
                 </div>
-              </div>
-            {/key}
-          {:else}
-            <div class="txt"><div class="t">Amplitude</div></div>
-          {/if}
+              {/key}
+            {:else}
+              <div class="txt"><div class="t">Amplitude</div></div>
+            {/if}
+          </div>
         </div>
       </div>
     </div>
@@ -126,6 +128,10 @@
     background: #000;
     z-index: 1000;
     overflow: hidden;
+  }
+  .wander {
+    position: absolute;
+    inset: 0;
   }
   .px {
     position: absolute;

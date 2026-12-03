@@ -7,12 +7,13 @@
   } from '../lib/api';
   import { navigate, route, saveScreen, screenCache } from '../lib/router';
   import { focusMain } from '../lib/nav';
-  import { playQueue } from '../lib/player';
+  import { playQueue, playShuffled } from '../lib/player';
   import { settings } from '../lib/settings';
   import { t } from '../lib/i18n';
   import Card from './Card.svelte';
   import SongList from './SongList.svelte';
   import SortBar from './SortBar.svelte';
+  import Icon from './Icon.svelte';
 
   export let kind: 'albums' | 'artists' | 'playlists' | 'songs';
 
@@ -63,6 +64,8 @@
   let first = !cached;
   let sentinelVisible = false;
   let gen = 0;
+  let shuffling = false;
+  let shuffleError = '';
 
   $: artistsView = sortArtists(artists, sort, $settings.lang);
   $: listsView = sortLists(lists, sort, $settings.lang);
@@ -89,23 +92,49 @@
       done = false;
       loading = false;
       error = '';
+      shuffling = false;
+      shuffleError = '';
       first = false;
-      more();
+      more(id);
     }
   }
 
-  async function more() {
+  async function shuffleSongs() {
+    const my = gen;
+    let all = [...songs];
+    let complete = done;
+    shuffling = true;
+    shuffleError = '';
+    try {
+      while (!complete) {
+        const page = await songsPage(all.length, PAGE);
+        if (my !== gen) return;
+        all.push(...page);
+        complete = page.length < PAGE;
+      }
+      if (all.length) {
+        playShuffled(all);
+        navigate('nowplaying');
+      }
+    } catch (e) {
+      if (my === gen) shuffleError = (e as Error).message;
+    } finally {
+      if (my === gen) shuffling = false;
+    }
+  }
+
+  async function more(selectedSort = sort) {
     if (loading || done) return;
     loading = true;
     const my = gen;
     try {
       if (kind === 'albums') {
-        const r = await albumList(sort, PAGE, albums.length);
+        const r = await albumList(selectedSort, PAGE, albums.length);
         if (my !== gen) return;
         albums = [...albums, ...r];
-        done = sort === 'starred' || r.length < PAGE;
+        done = selectedSort === 'starred' || r.length < PAGE;
       } else if (kind === 'songs') {
-        if (sort === 'starred') {
+        if (selectedSort === 'starred') {
           const r = await starredSongs();
           if (my !== gen) return;
           songs = r;
@@ -154,6 +183,7 @@
     else more();
   });
   onDestroy(() => {
+    gen++;
     if (!error) saveScreen(key, { albums, artists, lists, songs, done });
   });
 </script>
@@ -163,6 +193,12 @@
 {#if error}
   <p class="msg">{error}</p>
 {:else if kind === 'songs'}
+  {#if songs.length}
+    <button class="shuffle" data-focus disabled={shuffling} on:click={shuffleSongs}>
+      <Icon name="shuffle" size={2} />{shuffling ? $t('loading') : $t('playRandom')}
+    </button>
+    {#if shuffleError}<p class="msg" role="alert">{shuffleError}</p>{/if}
+  {/if}
   <SongList {songs} showCover on:play={(e) => { playQueue(songs, e.detail); navigate('nowplaying'); }} />
 {:else}
   <div class="grid">
@@ -189,6 +225,29 @@
 <div use:sentinel class="sentinel"></div>
 
 <style>
+  .shuffle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.8rem;
+    border: 0;
+    border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font: inherit;
+    font-size: 1.45rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .shuffle:focus {
+    background: #fff;
+    color: #111;
+    transform: scale(1.07);
+  }
+  .shuffle:disabled {
+    opacity: 0.6;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, 15rem);

@@ -325,10 +325,6 @@
   .ctl .transport button.big {
     width: 7.6rem;
     height: 7.6rem;
-    background: linear-gradient(135deg, #a6ffdc, #3fd9a0);
-    color: #0b1f17;
-    opacity: 1;
-    box-shadow: 0 0.6rem 2rem rgba(63, 217, 160, 0.35);
   }
   .ctl button:focus {
     background: #fff;
@@ -336,12 +332,6 @@
     opacity: 1;
     transform: scale(1.12);
     box-shadow: none;
-  }
-  .ctl .transport button.big:focus {
-    background: #fff;
-    color: #0b1f17;
-    transform: scale(1.16);
-    box-shadow: 0 0 0 0.45rem #3fd9a0, 0 0 4rem rgba(125, 255, 196, 0.7);
   }
   .ctl i {
     position: absolute;
