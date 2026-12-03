@@ -9,3 +9,5 @@ out/
 public/icon.png
 public/largeIcon.png
 public/splash.png
+site
+*.manifest.json

@@ -34,10 +34,21 @@ ares-setup-device
 ares-install --device <device name> io.github.kamia033.amplitude_<version>_all.ipk
 ```
 
-Each release also includes a webOS Homebrew manifest
-(`io.github.kamia033.amplitude.manifest.json`) for the
-[webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel).
-Publishing to the central Homebrew repository: copy
+### Homebrew Channel
+
+Amplitude has its own repository for the
+[webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel),
+updated automatically with every release. In Homebrew Channel, open
+**Settings → Add repository** and enter:
+
+```
+https://kamia033.github.io/Amplitude/apps.json
+```
+
+Amplitude then appears in the app list. Repository setup (once): in GitHub, open
+**Settings → Pages** and set **Source** to **GitHub Actions**.
+
+To also list the app in the official repository, copy
 [`webosbrew/io.github.kamia033.amplitude.yml`](webosbrew/io.github.kamia033.amplitude.yml)
 to `packages/` in a fork of [webosbrew/apps-repo](https://github.com/webosbrew/apps-repo)
 and open a pull request.
