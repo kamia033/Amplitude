@@ -1,6 +1,6 @@
 {
-  "id": "com.amplitude.navidrome",
-  "version": "1.2.3",
+  "id": "io.github.kamia033.amplitude",
+  "version": "1.2.4",
   "vendor": "Amplitude",
   "type": "web",
   "main": "index.html",

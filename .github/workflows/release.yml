@@ -23,25 +23,12 @@ jobs:
       - run: npm run check
       - run: npm run package
 
+      - run: node scripts/make-manifest.mjs
+
       - uses: softprops/action-gh-release@v2
         with:
-          files: '*.ipk'
+          files: |
+            *.ipk
+            *.manifest.json
+            dist/largeIcon.png
           generate_release_notes: true
-
-      - name: Update Homebrew formula
-        run: |
-          ipk=$(ls *.ipk)
-          version="${GITHUB_REF_NAME#v}"
-          sha=$(sha256sum "$ipk" | cut -d' ' -f1)
-          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${ipk}"
-          cp .github/homebrew/amplitude.rb.template /tmp/amplitude.rb
-          git fetch origin main
-          git checkout -f main
-          mkdir -p Formula
-          sed -e "s|@URL@|${url}|" -e "s|@VERSION@|${version}|" -e "s|@SHA256@|${sha}|" \
-            /tmp/amplitude.rb > Formula/amplitude.rb
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Formula/amplitude.rb
-          git diff --cached --quiet || git commit -m "Update Homebrew formula to ${version}"
-          git push origin main

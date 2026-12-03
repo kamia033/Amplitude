@@ -23,23 +23,24 @@ and password. HTTPS is recommended.
 Settings, including the password, are stored locally in the app on the device.
 Audio-reactive visualizations require the server to allow CORS for audio.
 
-## Install with Homebrew
+## Installation
 
-Each release publishes a webOS package (`.ipk`) and updates a Homebrew formula.
-Install the package and a helper command with:
-
-```sh
-brew tap kamia033/amplitude https://github.com/kamia033/Amplitude
-brew install amplitude
-```
-
-To install the app on a TV, enable developer mode on it, install
-[`@webosose/ares-cli`](https://www.npmjs.com/package/@webosose/ares-cli)
-(`npm install -g @webosose/ares-cli`), add the TV with `ares-setup-device`, then run:
+Download the latest `.ipk` from [Releases](https://github.com/kamia033/Amplitude/releases)
+and install it on a TV in developer mode:
 
 ```sh
-amplitude-install <device name>
+npm install -g @webosose/ares-cli
+ares-setup-device
+ares-install --device <device name> io.github.kamia033.amplitude_<version>_all.ipk
 ```
+
+Each release also includes a webOS Homebrew manifest
+(`io.github.kamia033.amplitude.manifest.json`) for the
+[webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel).
+Publishing to the central Homebrew repository: copy
+[`webosbrew/io.github.kamia033.amplitude.yml`](webosbrew/io.github.kamia033.amplitude.yml)
+to `packages/` in a fork of [webosbrew/apps-repo](https://github.com/webosbrew/apps-repo)
+and open a pull request.
 
 ## Remote control
 

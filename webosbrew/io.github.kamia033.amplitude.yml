@@ -1,0 +1,22 @@
+title: Amplitude
+iconUri: https://github.com/kamia033/Amplitude/releases/latest/download/largeIcon.png
+manifestUrl: https://github.com/kamia033/Amplitude/releases/latest/download/io.github.kamia033.amplitude.manifest.json
+category: homemedia
+pool: main
+description: |
+  A music player for [Navidrome](https://www.navidrome.org/) servers, designed for TVs and remote controls.
+
+  ### Features
+
+  - Browse albums, artists, songs and playlists, or search your library.
+  - Queue, shuffle and repeat, including shuffle of all songs or favorites.
+  - Favorite songs and albums, and add songs to playlists.
+  - Synchronized lyrics when supported by the server.
+  - Screensaver, album artwork and optional visualizations.
+  - Norwegian and English.
+
+  ### Usage
+
+  Sign in with your Navidrome server URL, username and password.
+
+  Source code: https://github.com/kamia033/Amplitude
